@@ -8,6 +8,7 @@
 #     AppleIntelligence 换自托管 muse-TCS 版（含 PCC 域名，修 iOS 27 扩图漏分流）
 #   - 顶层 hosts 加速 DoH 与 App Store；境外 DNS 走代理 IP-DoH 防污染
 #   - AI 精细分流（Gemini/Claude/OpenAI/Apple AI）置于 Google 之前防截胡
+# [2026-12-16] V6.1：新增 🔯 故障转移、🛬 COCODUCK/ENET 机场组、🧠 Muse 与 🧬 MetaAI·Wabi·Hark（自建 surge-rules 规则集）分流；DNS 去 DNSPod 改阿里双 DoH；url-test 容差 50 / 超时 2500
 # [2026-11-24] 国内直连优化：加回 ChinaZHT（Rabbit-Spec China.list，6423 条）；jyipm.com 直连；GEOIP,CN 去 no-resolve（fake-ip 下可对域名判 CN）
 # =========================================================
 mode: rule
@@ -26,7 +27,6 @@ profile:
   store-fake-ip: true
 
 hosts:
-  'doh.pub': 120.53.53.53
   'dns.alidns.com': [223.5.5.5, 223.6.6.6]
   'iosapps.itunes.apple.com': iosapps.itunes.apple.com.download.ks-cdn.com
 
@@ -58,19 +58,19 @@ dns:
     - 'lens.l.google.com'
   default-nameserver:
     - 223.5.5.5
-    - 119.29.29.29
+    - 223.6.6.6
   proxy-server-nameserver:
     - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://223.6.6.6/dns-query
   nameserver:
     - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://223.6.6.6/dns-query
   nameserver-policy:
     'geosite:private': system
     '+.lan': system
     'geosite:cn':
       - https://dns.alidns.com/dns-query
-      - https://doh.pub/dns-query
+      - https://223.6.6.6/dns-query
     'geosite:geolocation-!cn':
       - 'https://1.1.1.1/dns-query#🚀 节点选择'
       - 'https://8.8.8.8/dns-query#🚀 节点选择'
@@ -112,8 +112,8 @@ x-url-test: &url-test
   exclude-filter: '(?i)(到期时间|到期|剩余流量|剩余|流量|邀请码|邀请|官网|打不开网站|无法订阅|重新复制|订阅|套餐|重置|官方|公告|Expire|Traffic|Invite|Official|Subscribe|Reset|Test)'
   url: http://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 60
-  timeout: 3000
+  tolerance: 50
+  timeout: 2500
   lazy: true
 
 x-rule-provider: &rule-provider
@@ -131,7 +131,10 @@ proxy-groups:
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/rocket.png
     proxies:
       - ♻️ 自动选择
+      - 🔯 故障转移
       - ⚡ ISP优选
+      - 🛬 COCODUCK
+      - 🛬 ENET
       - 🇭🇰 香港节点
       - 🇭🇰 香港ISP
       - 🇹🇼 台湾节点
@@ -151,8 +154,27 @@ proxy-groups:
   - name: ♻️ 自动选择
     <<: *url-test
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/chaxun.png
-    tolerance: 80
+    tolerance: 50
     lazy: true
+
+  - name: 🔯 故障转移
+    type: fallback
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/fallback.png
+    proxies: [⚡ ISP优选, 🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择]
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    timeout: 2500
+    lazy: true
+
+  - name: 🛬 COCODUCK
+    <<: *url-test
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/airport.png
+    filter: '(?i)^COCO'
+
+  - name: 🛬 ENET
+    <<: *url-test
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/airport.png
+    filter: '(?i)^ENET'
 
   - name: ⚡ ISP优选
     <<: *url-test
@@ -197,7 +219,7 @@ proxy-groups:
   - name: 🌍 其他地区
     <<: *url-test
     icon: https://fastly.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/05icon/quanqiu.png
-    tolerance: 80
+    tolerance: 50
     filter: '(?i)(俄罗斯|加拿大|印度|印度尼西亚|土耳其|奥地利|希腊|德国|澳大利亚|爱尔兰|瑞典|瑞士|芬兰|英国|菲律宾|葡萄牙|西班牙|阿联酋|马来西亚|法国|泰国|Australia|Canada|Germany|France|UK|Spain|Sweden|Switzerland|Finland|Thailand|Malaysia|UAE|Austria|Greece|Ireland|Portugal|Philippines|Turkey|India|Indonesia|Russia)'
 
   # --- AI 专用组 ---
@@ -215,6 +237,16 @@ proxy-groups:
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/ChatGPT.png
     proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+
+  - name: 🧠 Muse
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Meta.png
+    proxies: [🇺🇲 美国节点, ⚡ ISP优选, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+
+  - name: 🧬 MetaAI·Wabi·Hark
+    type: select
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Meta.png
+    proxies: [🇺🇲 美国节点, ⚡ ISP优选, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 🍎 Apple AI
     type: select
@@ -310,7 +342,7 @@ proxy-groups:
   - name: 🐟 漏网之鱼
     type: select
     icon: https://fastly.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/05icon/quanqiu(2).png
-    proxies: [🚀 节点选择, ♻️ 自动选择, ⚡ ISP优选, DIRECT, 🚀 手动切换]
+    proxies: [🚀 节点选择, 🔯 故障转移, ♻️ 自动选择, ⚡ ISP优选, DIRECT, 🚀 手动切换]
 
 # =========================================================
 # 规则集（全部走 fastly.jsdelivr.net）
@@ -336,6 +368,10 @@ rule-providers:
     <<: *rule-provider
     url: https://fastly.jsdelivr.net/gh/zhaohantao1360-hash/muse-TCS@main/Loon/rule/AppleIntelligence.list
     path: ./ruleset/ZHT-AppleIntelligence.list
+  MetaAIWabiHark:
+    <<: *rule-provider
+    url: https://fastly.jsdelivr.net/gh/zhaohantao1360-hash/surge-rules@main/MetaAI-Wabi-Hark.list
+    path: ./ruleset/ZHT-MetaAIWabiHark.list
   Gemini:
     <<: *rule-provider
     url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.list
@@ -467,6 +503,8 @@ rules:
   - RULE-SET,BanAD,🛑 广告拦截
   - RULE-SET,BanProgramAD,🍃 应用净化
   # --- AI 优先分流（置于 Google / Microsoft 之前） ---
+  - DOMAIN-SUFFIX,muse.ai,🧠 Muse
+  - RULE-SET,MetaAIWabiHark,🧬 MetaAI·Wabi·Hark
   - RULE-SET,AppleIntelligence,🍎 Apple AI
   - RULE-SET,Gemini,✨ Gemini
   - RULE-SET,Claude,🤖 Claude
