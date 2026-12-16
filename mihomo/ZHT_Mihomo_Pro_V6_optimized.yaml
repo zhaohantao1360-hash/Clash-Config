@@ -121,6 +121,7 @@ x-rule-provider: &rule-provider
   behavior: classical
   format: text
   interval: 86400
+  proxy: 🚀 节点选择
 
 # =========================================================
 # 策略组（全 lige47 图标 + fastly.jsdelivr.net）
@@ -509,6 +510,20 @@ rules:
   - RULE-SET,GoogleCN,🎯 全球直连
   - RULE-SET,GoogleFCM,🌐 Google
   - RULE-SET,Google,🌐 Google
+  # 兜底：规则集下载失败时 Google 仍走 🌐 Google
+  - DOMAIN-SUFFIX,google.com,🌐 Google
+  - DOMAIN-SUFFIX,googleapis.com,🌐 Google
+  - DOMAIN-SUFFIX,gstatic.com,🌐 Google
+  - DOMAIN-SUFFIX,googleusercontent.com,🌐 Google
+  - DOMAIN-SUFFIX,ggpht.com,🌐 Google
+  - DOMAIN-SUFFIX,gvt1.com,🌐 Google
+  - DOMAIN-SUFFIX,gvt2.com,🌐 Google
+  - DOMAIN-SUFFIX,google.com.hk,🌐 Google
+  - DOMAIN-SUFFIX,googlesyndication.com,🌐 Google
+  - DOMAIN-SUFFIX,withgoogle.com,🌐 Google
+  - DOMAIN-SUFFIX,goo.gl,🌐 Google
+  - DOMAIN-SUFFIX,g.co,🌐 Google
+  - DOMAIN-KEYWORD,google,🌐 Google
   - RULE-SET,Twitter,🐦 Twitter
   - RULE-SET,Telegram,📲 Telegram
   - RULE-SET,GitHub,💻 GitHub
