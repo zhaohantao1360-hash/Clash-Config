@@ -160,7 +160,7 @@ proxy-groups:
   - name: 🔯 故障转移
     type: fallback
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/FallBack.png
-    proxies: [⚡ ISP优选, 🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择]
+    proxies: [⚡ ISP优选, 🛬 GLaDOS, 🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择]
     url: http://www.gstatic.com/generate_204
     interval: 300
     timeout: 2500
@@ -226,98 +226,98 @@ proxy-groups:
   - name: ✨ Gemini
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Gemini_01.png
-    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 🤖 Claude
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Claude_02.png
-    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 💬 OpenAI
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/ChatGPT.png
-    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 🧬 MetaAI·Wabi·Hark
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/meta.png
-    proxies: [🇺🇲 美国节点, ⚡ ISP优选, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 🍎 Apple AI
     type: select
     icon: https://fastly.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/03CNSoft/AppleIntelligence.png
-    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   # --- 应用与媒体分流 ---
   - name: 🌐 Google
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Google.png
-    proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🚀 手动切换, DIRECT]
+    proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, 🚀 手动切换, DIRECT]
 
   - name: 📹 YouTube
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/YouTube_01.png
-    proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇺🇲 美国节点, ⚡ ISP优选, 🚀 手动切换, DIRECT]
+    proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, 🚀 手动切换, DIRECT]
 
   - name: 🐦 Twitter
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Twitter_01.png
-    proxies: [♻️ 自动选择, 🇯🇵 日本节点, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🚀 手动切换, DIRECT]
+    proxies: [♻️ 自动选择, 🇯🇵 日本节点, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, 🚀 手动切换, DIRECT]
 
   - name: 📲 Telegram
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Telegram_01.png
-    proxies: [🇸🇬 狮城节点, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇸🇬 狮城节点, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 💻 GitHub
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/github_00.png
-    proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🚀 手动切换, DIRECT]
+    proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, 🚀 手动切换, DIRECT]
 
   - name: 🎵 Spotify
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Spotify_01.png
-    proxies: [🇺🇲 美国节点, 🇸🇬 狮城节点, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, ⚡ ISP优选, ♻️ 自动选择, DIRECT]
+    proxies: [🇺🇲 美国节点, 🇸🇬 狮城节点, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, DIRECT]
 
   - name: 🎵 TikTok
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/TikTok_01.png
-    proxies: [🇯🇵 日本节点, 🇸🇬 狮城节点, 🇹🇼 台湾节点, 🇺🇲 美国节点, 🇭🇰 香港节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换]
+    proxies: [🇯🇵 日本节点, 🇸🇬 狮城节点, 🇹🇼 台湾节点, 🇺🇲 美国节点, 🇭🇰 香港节点, ⚡ ISP优选, 🛬 GLaDOS, ♻️ 自动选择, 🚀 手动切换]
 
   - name: 📺 巴哈姆特
     type: select
     icon: https://fastly.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/04ProxySoft/bahamute.png
-    proxies: [🇹🇼 台湾节点, 🇭🇰 香港节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇹🇼 台湾节点, 🇭🇰 香港节点, ♻️ 自动选择, 🚀 手动切换, 🛬 GLaDOS, DIRECT]
 
   - name: 📺 哔哩哔哩
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/BiliBili_01.png
-    proxies: [DIRECT, 🇹🇼 台湾节点, 🇭🇰 香港节点, ♻️ 自动选择]
+    proxies: [DIRECT, 🇹🇼 台湾节点, 🇭🇰 香港节点, ♻️ 自动选择, 🛬 GLaDOS]
 
   - name: Ⓜ️ Microsoft
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Microsoft.png
-    proxies: [DIRECT, ♻️ 自动选择, 🇺🇲 美国节点, 🇭🇰 香港节点, 🇯🇵 日本节点, ⚡ ISP优选, 🚀 手动切换]
+    proxies: [DIRECT, ♻️ 自动选择, 🇺🇲 美国节点, 🇭🇰 香港节点, 🇯🇵 日本节点, ⚡ ISP优选, 🛬 GLaDOS, 🚀 手动切换]
 
   - name: 🍎 Apple
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Apple_01.png
-    proxies: [DIRECT, ♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇲 美国节点, 🇯🇵 日本节点]
+    proxies: [DIRECT, ♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇲 美国节点, 🛬 GLaDOS, 🇯🇵 日本节点]
 
   - name: 🎮 游戏平台
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Game.png
-    proxies: [DIRECT, ♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🚀 手动切换]
+    proxies: [DIRECT, ♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, ⚡ ISP优选, 🛬 GLaDOS, 🚀 手动切换]
 
   - name: 🌍 国外媒体
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Proxy.png
-    proxies: [🚀 节点选择, ♻️ 自动选择, ⚡ ISP优选, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🌍 其他地区, 🚀 手动切换, DIRECT]
+    proxies: [🚀 节点选择, ♻️ 自动选择, ⚡ ISP优选, 🛬 GLaDOS, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇸🇬 狮城节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🌍 其他地区, 🚀 手动切换, DIRECT]
 
   - name: 🌏 国内媒体
     type: select
     icon: https://fastly.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/05icon/home.png
-    proxies: [DIRECT, 🇭🇰 香港节点, 🇹🇼 台湾节点, ♻️ 自动选择, 🚀 手动切换]
+    proxies: [DIRECT, 🇭🇰 香港节点, 🇹🇼 台湾节点, ♻️ 自动选择, 🚀 手动切换, 🛬 GLaDOS]
 
   - name: 🛑 广告拦截
     type: select
@@ -332,12 +332,12 @@ proxy-groups:
   - name: 🎯 全球直连
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Direct.png
-    proxies: [DIRECT, ♻️ 自动选择, 🚀 手动切换]
+    proxies: [DIRECT, ♻️ 自动选择, 🚀 手动切换, 🛬 GLaDOS]
 
   - name: 🐟 漏网之鱼
     type: select
     icon: https://fastly.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/05icon/quanqiu(2).png
-    proxies: [🚀 节点选择, 🔯 故障转移, ♻️ 自动选择, ⚡ ISP优选, DIRECT, 🚀 手动切换]
+    proxies: [🚀 节点选择, 🔯 故障转移, ♻️ 自动选择, ⚡ ISP优选, 🛬 GLaDOS, DIRECT, 🚀 手动切换]
 
 # =========================================================
 # 规则集（全部走 fastly.jsdelivr.net）
