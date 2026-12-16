@@ -8,7 +8,7 @@
 #     AppleIntelligence 换自托管 muse-TCS 版（含 PCC 域名，修 iOS 27 扩图漏分流）
 #   - 顶层 hosts 加速 DoH 与 App Store；境外 DNS 走代理 IP-DoH 防污染
 #   - AI 精细分流（Gemini/Claude/OpenAI/Apple AI）置于 Google 之前防截胡
-# [2026-12-16] V6.1：新增 🔯 故障转移、🛬 COCODUCK/ENET 机场组、🧠 Muse 与 🧬 MetaAI·Wabi·Hark（自建 surge-rules 规则集）分流；DNS 去 DNSPod 改阿里双 DoH；url-test 容差 50 / 超时 2500
+# [2026-12-16] V6.1：新增 🔯 故障转移、🛬 COCODUCK/ENET 机场组、🧬 MetaAI·Wabi·Hark（自建 surge-rules 规则集 + muse.ai）分流；去掉香港ISP组；DNS 去 DNSPod 改阿里双 DoH；url-test 容差 50 / 超时 2500
 # [2026-11-24] 国内直连优化：加回 ChinaZHT（Rabbit-Spec China.list，6423 条）；jyipm.com 直连；GEOIP,CN 去 no-resolve（fake-ip 下可对域名判 CN）
 # =========================================================
 mode: rule
@@ -136,7 +136,6 @@ proxy-groups:
       - 🛬 COCODUCK
       - 🛬 ENET
       - 🇭🇰 香港节点
-      - 🇭🇰 香港ISP
       - 🇹🇼 台湾节点
       - 🇸🇬 狮城节点
       - 🇯🇵 日本节点
@@ -159,7 +158,7 @@ proxy-groups:
 
   - name: 🔯 故障转移
     type: fallback
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/fallback.png
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/FallBack.png
     proxies: [⚡ ISP优选, 🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择]
     url: http://www.gstatic.com/generate_204
     interval: 300
@@ -168,12 +167,12 @@ proxy-groups:
 
   - name: 🛬 COCODUCK
     <<: *url-test
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/airport.png
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/airport/airport.png
     filter: '(?i)^COCO'
 
   - name: 🛬 ENET
     <<: *url-test
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/airport.png
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/airport/airport.png
     filter: '(?i)^ENET'
 
   - name: ⚡ ISP优选
@@ -185,11 +184,6 @@ proxy-groups:
     <<: *url-test
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/flag/HK_01.png
     filter: '(?i)(香港|港|HK|Hong ?Kong|HongKong)'
-
-  - name: 🇭🇰 香港ISP
-    <<: *url-test
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/flag/HK_02.png
-    filter: '(?i)(香港\s*ISP|HK\s*ISP|Hong ?Kong.*ISP)'
 
   - name: 🇹🇼 台湾节点
     <<: *url-test
@@ -230,7 +224,7 @@ proxy-groups:
 
   - name: 🤖 Claude
     type: select
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Claude_01.png
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Claude_02.png
     proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 💬 OpenAI
@@ -238,14 +232,9 @@ proxy-groups:
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/ChatGPT.png
     proxies: [🇺🇲 美国节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
-  - name: 🧠 Muse
-    type: select
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Meta.png
-    proxies: [🇺🇲 美国节点, ⚡ ISP优选, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
-
   - name: 🧬 MetaAI·Wabi·Hark
     type: select
-    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Meta.png
+    icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/meta.png
     proxies: [🇺🇲 美国节点, ⚡ ISP优选, 🇯🇵 日本节点, 🇸🇬 狮城节点, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 🍎 Apple AI
@@ -272,7 +261,7 @@ proxy-groups:
   - name: 📲 Telegram
     type: select
     icon: https://fastly.jsdelivr.net/gh/fmz200/wool_scripts@main/icons/apps/Telegram_01.png
-    proxies: [🇸🇬 狮城节点, 🇭🇰 香港ISP, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
+    proxies: [🇸🇬 狮城节点, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, ⚡ ISP优选, ♻️ 自动选择, 🚀 手动切换, DIRECT]
 
   - name: 💻 GitHub
     type: select
@@ -503,7 +492,7 @@ rules:
   - RULE-SET,BanAD,🛑 广告拦截
   - RULE-SET,BanProgramAD,🍃 应用净化
   # --- AI 优先分流（置于 Google / Microsoft 之前） ---
-  - DOMAIN-SUFFIX,muse.ai,🧠 Muse
+  - DOMAIN-SUFFIX,muse.ai,🧬 MetaAI·Wabi·Hark
   - RULE-SET,MetaAIWabiHark,🧬 MetaAI·Wabi·Hark
   - RULE-SET,AppleIntelligence,🍎 Apple AI
   - RULE-SET,Gemini,✨ Gemini
